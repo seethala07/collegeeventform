@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COLLEGE EVENT REGISTRATION</title>
+
+  <!-- Tailwind CSS for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Small animations for better UX */
+    input:focus, select:focus {
+      transform: scale(1.02);
+      transition: transform 0.2s ease-in-out;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex items-center justify-center p-4">
+  
+  <!-- Main card container -->
+  <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md">
+    
+    <!-- Title -->
+    <h1 class="text-2xl font-bold text-center mb-6 text-gray-800">
+        COLLEGE EVENT REGISTRATION
+    </h1>
+    
+    <!-- Registration Form -->
+    <form id="registrationForm" class="space-y-4">
+      
+      <!-- Name field -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input 
+          type="text" 
+          id="name" 
+          class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400"
+          placeholder="Enter your name" />
+      </div>
+      
+      <!-- Email field -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400"
+          placeholder="Enter your email" />
+      </div>
+      
+      <!-- Event dropdown -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Select Event</label>
+        <select 
+          id="event" 
+          class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-400">
+          <option value="">-- Choose an Event --</option>
+          <option value="coding">Coding Hackathon</option>
+          <option value="robotics">Robotics Workshop</option>
+          <option value="design">UI/UX Design Challenge</option>
+          <option value="debate">Debate Competition</option>
+        </select>
+      </div>
+      
+      <!-- Submit button -->
+      <button 
+        type="submit" 
+        class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700">
+        Register
+      </button>
+    </form>
+    
+    <!-- Feedback message (success or error) -->
+    <p id="message" class="mt-4 text-center font-medium"></p>
+  </div>
+  
+  <!-- JavaScript for validation -->
+  <script>
+    // Select form and message container
+    const form = document.getElementById("registrationForm");
+    const message = document.getElementById("message");
+
+    // When user clicks submit
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // stop page from refreshing
+
+      // Get values from form
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const eventSelected = document.getElementById("event").value;
+
+      // Step 1: Check empty fields
+      if (!name || !email || !eventSelected) {
+        message.textContent = " All fields are required!";
+        message.className = "mt-4 text-center font-medium text-red-600";
+        return;
+      }
+
+      // Step 2: Validate email format
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        message.textContent = " Please enter a valid email address!";
+        message.className = "mt-4 text-center font-medium text-red-600";
+        return;
+      }
+
+      // Step 3: Success message
+      message.textContent = "Registration successful! See you at the event.";
+      message.className = "mt-4 text-center font-medium text-green-600";
+
+      // Reset the form fields
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
